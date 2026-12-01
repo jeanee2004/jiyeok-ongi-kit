@@ -122,7 +122,7 @@ function refreshNav() {
 }
 
 /* ---------- 랜딩: 프로그램 카드 ---------- */
-let fieldFilter = "all";
+let fieldFilter = "all", progShown = 9;
 const PLACE = { indoor: "실내", outdoor: "야외", remote: "비대면·회사에서" };
 // o: 맞춤 추천 응답(식대·교통·보험·대상자 간식·대행비 포함 여부). 비우면 재료와 소모품만 계산합니다.
 function costForHeads(p, heads, o = {}) {
@@ -145,8 +145,9 @@ function costForHeads(p, heads, o = {}) {
 }
 function renderPrograms() {
   $("#fieldChips").innerHTML = [{ id: "all", label: "전체" }, ...FIELDS].map((f) =>
-    `<button class="chip" type="button" role="tab" data-field="${f.id}" aria-selected="${f.id === fieldFilter}">${f.label}</button>`).join("");
-  const list = PROGRAMS.filter((p) => fieldFilter === "all" || p.field === fieldFilter);
+    `<button class="chip" type="button" role="tab" data-field="${f.id}" aria-selected="${f.id === fieldFilter}">${f.label} <small>${f.id === "all" ? PROGRAMS.length : PROGRAMS.filter((p) => p.field === f.id).length}</small></button>`).join("");
+  const all = PROGRAMS.filter((p) => fieldFilter === "all" || p.field === fieldFilter), list = all.slice(0, progShown);
+  const mb = $("#progMore"); mb.hidden = all.length <= progShown; mb.textContent = `프로그램 ${all.length - progShown}개 더 보기`;
   $("#programGrid").innerHTML = list.map((p) => {
     const heads = Math.max(p.heads[0], Math.min(10, p.heads[1]));
     const c = costForHeads(p, heads);
@@ -168,8 +169,9 @@ function renderPrograms() {
 }
 $("#fieldChips").addEventListener("click", (e) => {
   const b = e.target.closest("[data-field]"); if (!b) return;
-  fieldFilter = b.dataset.field; renderPrograms();
+  fieldFilter = b.dataset.field; progShown = 9; renderPrograms();
 });
+$("#progMore").addEventListener("click", () => { progShown += 9; renderPrograms(); });
 document.addEventListener("mousemove", (e) => {
   const card = e.target.closest?.(".card"); if (!card) return;
   const r = card.getBoundingClientRect();
@@ -214,7 +216,7 @@ const STEPS = [
       ${q("1회 활동 예산 범위", "", radio("budgetPreset", BUDGET_PRESETS), "budgetPreset")}
       ${q("정확한 금액", "추천은 이 금액을 기준으로 예산 안에 드는지 계산합니다.", `<div class="range-box"><output id="budgetOut">${man(plan.budget)}</output>
         <input type="range" name="budget" min="100000" max="10000000" step="50000" value="${plan.budget}" aria-label="1회 예산">
-        <label class="check" style="margin-top:12px"><input type="checkbox" name="includeFee" ${plan.includeFee ? "checked" : ""}><span>기획·운영 대행비(시범가 30만 원, 추천 할인 10% 적용)도 이 예산 안에 포함해서 계산</span></label></div>`, "budget")}
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="includeFee" ${plan.includeFee ? "checked" : ""}><span>기획·운영 대행비(시범가 12만 원, 추천 할인 10% 적용)도 이 예산 안에 포함해서 계산</span></label></div>`, "budget")}
       ${q("1년에 몇 번 할 계획인가요?", "한 번으로 끝나지 않게 2회차 계획까지 함께 드립니다.", radio("times", [{ id: "1", label: "올해 1회 시범" }, { id: "2", label: "반기 1회 (연 2회)" }, { id: "4", label: "분기 1회 (연 4회)" }, { id: "12", label: "매달 (연 12회)" }]), "times")}
       ${q("예산을 쓰는 방향", "", radio("strategy", [{ id: "save", label: "최대한 아끼기", hint: "1인당 비용이 낮은 안 우선" }, { id: "balance", label: "균형 있게", hint: "비용과 체감을 함께" }, { id: "impact", label: "체감 효과 우선", hint: "기관이 크게 느끼는 안" }], { col: true }), "strategy")}
       ${q("비용 처리 방식", "", radio("payType", ["회사 운영비(복리후생·행사비)", "기부금(영수증 필요)", "아직 모름"]), "payType")}
@@ -227,7 +229,7 @@ const STEPS = [
       ${q("임직원 식사", "", radio("meal", [{ id: "company", label: "회사가 식대 지원", hint: `1인 약 ${won(CARE.meal)}` }, { id: "self", label: "각자 해결·식사 없는 시간대" }], { col: true }), "meal")}
       ${q("임직원 이동", "", radio("transport", [{ id: "bus", label: "단체 차량 대절", hint: `조당 약 ${man(CARE.bus)}` }, { id: "fare", label: "교통비 지원", hint: `1인 약 ${won(CARE.fare)}` }, { id: "self", label: "각자 이동·회사 차량 있음" }], { col: true }), "transport")}
       ${q("봉사자 상해보험", "봉사 중 다치는 경우를 대비합니다.", radio("insurance", [{ id: "us", label: "지역 온기가 가입 대행", hint: `1인 1일 약 ${won(CARE.insurance)}` }, { id: "company", label: "회사 단체보험으로 처리" }], { col: true }), "insurance")}
-      ${q("봉사 대상자 간식·음료", "아동·어르신 등 함께하는 분들께 드릴 간식입니다. 기관이 원하지 않으면 빼고 진행합니다.", radio("benSnack", [{ id: "yes", label: "준비할게요", hint: `1명 약 ${won(CARE.snack)}` }, { id: "no", label: "준비하지 않음" }], { col: true }), "benSnack")}
+      ${q("봉사 대상자 간식·음료", "아동·어르신 등 함께하는 분들께 드릴 간식입니다. 기관이 원하지 않으면 빼고 진행합니다.", radio("benSnack", [{ id: "yes", label: "회사가 준비", hint: `1명 약 ${won(CARE.snack)}` }, { id: "no", label: "준비하지 않음" }], { col: true }), "benSnack")}
     </div>`,
   },
   {
@@ -432,12 +434,11 @@ function recommend(s) {
     }
   });
 
-  let pool = rows.filter((r) => r.ratio <= 1.15 && r.field > 0);
-  if (pool.length < 3) pool = rows.filter((r) => r.ratio <= 1.15);
-  if (pool.length < 3) pool = rows;
-  const top = pool.sort((a, b) => b.score - a.score).slice(0, 6);
+  // 관심 분야·예산에 맞는 것부터 채우고, 모자라면 예산 안 → 나머지 순으로 12개를 채웁니다
+  const by = (a, b) => b.score - a.score, tier = (r) => (r.ratio <= 1.15 ? 0 : 2) + (r.field > 0 ? 0 : 1);
+  const top = rows.sort((a, b) => tier(a) - tier(b) || by(a, b)).slice(0, 12);
   const best = top[0]?.score || 1;
-  top.forEach((r, i) => { r.match = Math.round(Math.min(98, 58 + (r.score / best) * 38 - i * 2)); });
+  top.forEach((r, i) => { r.match = Math.round(Math.max(50, Math.min(98, top[i - 1]?.match ?? 98, 58 + (r.score / best) * 38 - i * 2))); });
   return { at: new Date().toISOString(), input: { ...s }, top: top.map(slim), code: couponCode() };
 }
 // 할인 코드: 맞춤 추천마다 하나 발급하고, 의뢰에 함께 저장해 관리자가 확인합니다.
@@ -475,7 +476,7 @@ function showResult(res, { saved = false } = {}) {
     const p = byId(PROGRAMS, r.id), c = r.cost;
     const pct = Math.min(100, r.ratio * 100);
     const cls = r.ratio > 1 ? "over" : r.ratio > .9 ? "tight" : "";
-    return `<article class="rec ${i === 0 ? "top" : ""}" ${i >= 3 ? "data-more hidden" : ""}>
+    return `<article class="rec ${i === 0 ? "top" : ""}" ${i >= 6 ? "data-more hidden" : ""}>
       <div class="rec-head">
         <div><span class="rank">No.${i + 1}${i === 0 ? " · 가장 잘 맞는 안" : ""}</span><h3>${esc(p.name)}</h3><p class="note">${esc(p.org)} · ${PLACE[p.place]} · ${p.hours}시간 · ${c.groups > 1 ? `${c.groups}개 조` : "1개 조"}${c.ben ? ` · ${esc(p.benLabel)} 약 ${c.ben}명` : ""}</p></div>
         <div class="score"><b>${r.match}%</b><span>조건 일치도</span></div>
@@ -491,7 +492,7 @@ function showResult(res, { saved = false } = {}) {
         ${c.insurance ? `<div class="costrow"><span>봉사자 상해보험 ${s.participants}명</span><b>${won(c.insurance)}</b></div>` : ""}
         ${c.snack ? `<div class="costrow"><span>${esc(p.benLabel)} 간식·음료 약 ${c.ben}명</span><b>${won(c.snack)}</b></div>` : ""}
         ${c.vehicle ? `<div class="costrow"><span>대상자 이동·물품 운반 차량</span><b>${won(c.vehicle)}</b></div>` : ""}
-        ${c.fee ? `<div class="costrow"><span>기획·운영 대행 (30만 원에서 추천 할인 10%)</span><b>${won(c.fee)}</b></div>` : ""}
+        ${c.fee ? `<div class="costrow"><span>기획·운영 대행 (12만 원에서 추천 할인 10%)</span><b>${won(c.fee)}</b></div>` : ""}
         <div class="costrow total"><span>1회 예상 비용 · 1인당 ${won(r.perHead)}</span><b>${won(c.total)}</b></div>
         <div class="bar" role="img" aria-label="예산 사용률 ${Math.round(r.ratio * 100)}%"><span class="${cls}" style="width:${pct}%"></span></div>
         <div class="bar-cap"><span>예산 ${man(s.budget)} 중 ${Math.round(r.ratio * 100)}% 사용</span><span>${times > 1 ? `연 ${times}회면 약 ${man(c.total * times)}` : "올해 1회 시범"}</span></div>
@@ -527,7 +528,7 @@ function showResult(res, { saved = false } = {}) {
     </div>` : ""}
     ${compare}
     ${recs}
-    ${res.top.length > 3 ? `<button class="pill ghost more" type="button" id="moreBtn">추천 ${res.top.length - 3}개 더 보기</button>` : ""}
+    ${res.top.length > 6 ? `<button class="pill ghost more" type="button" id="moreBtn">다른 후보 ${res.top.length - 6}개 더 보기</button>` : ""}
     <p class="disclaimer">예상 비용은 비슷한 지역 활동을 기준으로 잡은 기획용 추정치이며, 실제 금액은 기관 방문 뒤 ‘기관 수요 한 장’과 함께 다시 안내해 드립니다. 기관 정보는 예시이고, 실제 프로그램은 기관 담당자에게 직접 들은 필요로 만듭니다. ${payNote}</p>
     ${me || saved ? `<p class="note" style="margin-top:10px">이 결과는 ‘내 의뢰’의 저장한 추천에 남았습니다.</p>` : `<p class="note" style="margin-top:10px">로그인하면 이 결과가 저장되고, 의뢰 진행 상황도 확인할 수 있습니다.</p>`}`;
   $("#againBtn").onclick = () => { step = 0; renderStep(); };
@@ -590,7 +591,7 @@ async function openVote(code) {
     btn.disabled = false; btn.textContent = "투표하기";
     if (ve) { $("#voteErr").textContent = "투표하지 못했습니다. 잠시 후 다시 눌러 주세요."; return; }
     DB.set(`vote.${code}`, { program: f.program, voter: f.voter.trim() });
-    track("vote", f.program); toast("투표했습니다. 고맙습니다!"); loadTally(code, $("#voteTally2"));
+    track("vote", f.program); toast("투표가 반영되었습니다."); loadTally(code, $("#voteTally2"));
   };
 }
 
@@ -685,7 +686,7 @@ $("#authForm").addEventListener("submit", async (e) => {
         authMode = "in"; renderAuth(`${email}로 인증 메일을 보냈습니다. 메일의 링크를 누른 뒤 여기서 로그인해 주세요. 메일이 오지 않으면 이미 가입된 이메일일 수 있으니 ‘비밀번호를 잊으셨나요?’로 비밀번호를 다시 정해 주세요.`);
         $("#aEmail").value = email; return;
       }
-      toast("가입했습니다. 환영합니다!");
+      toast("가입이 완료되었습니다.");
     }
     refreshNav();
     closeOverlay("auth");

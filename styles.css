@@ -1,18 +1,19 @@
 /* 지역 온기 — 블랙앤화이트 바탕 + 샴페인 골드 포인트.
    골드는 선·숫자·작은 강조에만 쓰고, 글자색으로 쓸 때는 대비가 충분한 --gold-text를 씁니다. */
 :root {
-  --bg: #fafaf8; --surface: #ffffff; --surface-2: #f3f2ef;
-  --ink: #0f0f0f; --ink-2: #3d3d3b; --muted: #6e6d69; --line: #e4e2dd;
-  --primary: #111111; --primary-2: #0a0a0a; --primary-soft: #efeeea;
+  --bg: #f7f4ee; --surface: #fffdf8; --surface-2: #efeae0;
+  --ink: #2b2a26; --ink-2: #4a4842; --muted: #66635b; --line: #e3ddd1;
+  --primary: #2b2a26; --primary-2: #1f1e1b; --primary-soft: #ece7dc;
   --ember: #b08d57; --ember-soft: #f5efe4; --gold-text: #8a6a35;
   --peach: #ece6db; --lilac: #e9e8e4; --sun: #c9a96e;
   --ok: #2f7d5b; --ok-soft: #e4f1ea; --warn: #94671d; --warn-soft: #f7efdf; --bad: #b3362c;
   --shadow: 0 20px 50px rgba(0, 0, 0, .08);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, .06);
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --display: "Noto Serif KR", "AppleMyungjo", serif;
+  --sans: "Nanum Gothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Gowun Dodum", "Nanum Gothic", sans-serif;
+  --serif: var(--sans);
+  --display: "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -39,7 +40,7 @@ body.lock { overflow: hidden; }
 [hidden] { display: none !important; }
 a { color: var(--primary); }
 h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; margin: 0; }
-h2 { font-family: var(--display); font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; text-wrap: balance; }
 h3 { font-size: 18px; font-weight: 700; }
 p { margin: 0; }
 button { font: inherit; }
@@ -47,7 +48,7 @@ button { font: inherit; }
 
 .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
 .wrap.narrow { width: min(760px, 100%); }
-.kicker { font-size: 12.5px; font-weight: 700; color: var(--gold-text); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; }
+.kicker { font-size: 13.5px; font-weight: 700; color: var(--gold-text); letter-spacing: .02em; margin-bottom: 10px; }
 .eyebrow { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
 .sub { color: var(--muted); margin-top: 10px; max-width: 64ch; }
 .note { font-size: 13.5px; color: var(--muted); }
@@ -90,7 +91,7 @@ button { font: inherit; }
 /* 히어로 */
 .hero { position: relative; overflow: hidden; padding: 72px 0 80px; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
-.hero h1 { font-family: var(--display); font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -.03em; margin: 16px 0 20px; max-width: 18em; text-wrap: balance; }
+.hero h1 { font-family: var(--display); font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em; margin: 16px 0 20px; max-width: 18em; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--gold-text); }
 .hero h1 .hl { box-shadow: inset 0 -.12em 0 var(--ember); }
 .lead { font-size: clamp(16px, 1.6vw, 18px); color: var(--ink-2); max-width: 58ch; }
@@ -116,7 +117,7 @@ button { font: inherit; }
 .card:hover::before { opacity: 1; }
 .card h3 { margin: 10px 0 8px; }
 .card p { color: var(--ink-2); font-size: 15px; }
-.pain .num { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--gold-text); line-height: 1; }
+.pain .num { font-family: var(--sans); font-weight: 800; font-size: 26px; color: var(--gold-text); line-height: 1; }
 
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
 .steps li { background: var(--surface); border-radius: 18px; padding: 18px; border: 1px solid var(--line); position: relative; }
@@ -254,7 +255,7 @@ input[type="range"] { width: 100%; accent-color: var(--ember); margin-top: 8px; 
 .rec.top { border: 1.5px solid var(--ember); box-shadow: var(--shadow); }
 .rec-head { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
 .rec-head h3 { font-size: 20px; margin: 4px 0 2px; }
-.rank { font-family: var(--serif); font-style: italic; color: var(--gold-text); font-size: 15px; }
+.rank { font-family: var(--sans); font-weight: 700; color: var(--gold-text); font-size: 15px; }
 .score { text-align: right; }
 .score b { font-family: var(--display); font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
 .score span { display: block; font-size: 12px; color: var(--muted); }
@@ -341,7 +342,7 @@ input[type="range"] { width: 100%; accent-color: var(--ember); margin-top: 8px; 
 .who-list b { display: block; } .who-list span { font-size: 14px; color: var(--ink-2); }
 .flow { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .flow li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--surface-2); }
-.flow i { grid-row: span 2; font-style: italic; font-family: var(--serif); font-size: 30px; color: var(--gold-text); line-height: 1; }
+.flow i { grid-row: span 2; font-style: normal; font-weight: 800; font-family: var(--sans); font-size: 26px; color: var(--gold-text); line-height: 1; }
 .flow span { font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 760px) { .who { grid-template-columns: 1fr; gap: 18px; } .flow { grid-template-columns: 1fr; } }
 /* 할인 코드 */
@@ -368,3 +369,6 @@ input[type="range"] { width: 100%; accent-color: var(--ember); margin-top: 8px; 
 .votebox .v { font-weight: 600; font-variant-numeric: tabular-nums; }
 .vote-c { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
 #voteBody .votebox { margin-top: 20px; }
+
+/* 본문 문장은 둥근 서체(Gowun Dodum), 제목·버튼·숫자는 나눔고딕 — seniormarketing 서체 조합을 따름 */
+p, li, summary, .lead, .sub, .note, details p, .who-list span, .flow span, .trust span { font-family: var(--body); }

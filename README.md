@@ -10,7 +10,7 @@ node dev-server.mjs
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` · `styles.css` · `app.js` | 랜딩, 맞춤 추천(6단계), 로그인·가입, 의뢰 신청, 내 의뢰 |
-| `data.js` | 문항, 프로그램 26개(비용은 추정치), 할인율, 예시 사진 |
+| `data.js` | 문항, 프로그램 52개(비용은 추정치), 할인율, 예시 사진 |
 | `admin.html` · `admin.css` · `admin.js` | 관리자 대시보드 (CJSJ 대시보드 구조를 이 사이트에 맞춤) |
 | `config.js` | Supabase 주소와 공개(anon) 키 — 브라우저에 원래 노출되는 값 |
 | `api/` | 서버 함수: `signup`(인증 메일 없이 가입), `delete-account`, `ai-summary`(Gemini) |
