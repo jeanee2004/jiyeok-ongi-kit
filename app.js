@@ -171,6 +171,9 @@ $("#fieldChips").addEventListener("click", (e) => {
   const b = e.target.closest("[data-field]"); if (!b) return;
   fieldFilter = b.dataset.field; progShown = 9; renderPrograms();
 });
+// 마지막 띠의 온도계: 화면에 보이면 차오릅니다
+const thermo = $(".thermo-rise");
+if (thermo) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { thermo.classList.add("on"); o.disconnect(); } }), { threshold: .4 }).observe(thermo);
 $("#progMore").addEventListener("click", () => { progShown += 9; renderPrograms(); });
 document.addEventListener("mousemove", (e) => {
   const card = e.target.closest?.(".card"); if (!card) return;
@@ -265,6 +268,7 @@ function renderStep() {
   track("step", String(step + 1));
   $("#stepLabel").textContent = `${step + 1}/${STEPS.length} ${s.label}`;
   $("#progressBar").style.width = `${((step + 1) / (STEPS.length + 1)) * 100}%`;
+  $("#progressCap").textContent = `추천까지 ${STEPS.length - step}단계`;
   $("#plannerForm").hidden = false; $("#result").hidden = true;
   $("#plannerForm").innerHTML = s.render() + `<div class="nav-btns">
       <button class="pill ghost" type="button" id="prevBtn" ${step === 0 ? "disabled" : ""}>이전</button>
@@ -469,7 +473,7 @@ function showResult(res, { saved = false } = {}) {
   const s = res.input, times = Number(s.times) || 1;
   $("#plannerForm").hidden = true; $("#result").hidden = false;
   $("#stepLabel").textContent = "추천 결과";
-  $("#progressBar").style.width = "100%";
+  $("#progressBar").style.width = "100%"; $("#progressCap").textContent = "추천 완료";
   if (!saved) { savePlan(res); track("result", res.top[0]?.id); }
 
   const recs = res.top.map((r, i) => {
