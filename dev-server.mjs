@@ -9,7 +9,7 @@ for (const line of (await readFile(join(root, ".env.local"), "utf8").catch(() =>
   const m = /^([A-Z_]+)=(.*)$/.exec(line.trim());
   if (m) process.env[m[1]] ??= m[2];
 }
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".sql": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".sql": "text/plain; charset=utf-8", ".mp4": "video/mp4" };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
