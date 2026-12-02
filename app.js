@@ -269,6 +269,7 @@ function renderStep() {
   $("#stepLabel").textContent = `${step + 1}/${STEPS.length} ${s.label}`;
   $("#progressBar").style.width = `${((step + 1) / (STEPS.length + 1)) * 100}%`;
   $("#progressCap").textContent = `추천까지 ${STEPS.length - step}단계`;
+  $("#progressDeg").textContent = `${(36.5 * (step + 1) / (STEPS.length + 1)).toFixed(1)}°`;
   $("#plannerForm").hidden = false; $("#result").hidden = true;
   $("#plannerForm").innerHTML = s.render() + `<div class="nav-btns">
       <button class="pill ghost" type="button" id="prevBtn" ${step === 0 ? "disabled" : ""}>이전</button>
@@ -473,7 +474,7 @@ function showResult(res, { saved = false } = {}) {
   const s = res.input, times = Number(s.times) || 1;
   $("#plannerForm").hidden = true; $("#result").hidden = false;
   $("#stepLabel").textContent = "추천 결과";
-  $("#progressBar").style.width = "100%"; $("#progressCap").textContent = "추천 완료";
+  $("#progressBar").style.width = "100%"; $("#progressCap").textContent = "추천 완료 · 사람의 온도 36.5°"; $("#progressDeg").textContent = "36.5°";
   if (!saved) { savePlan(res); track("result", res.top[0]?.id); }
 
   const recs = res.top.map((r, i) => {
