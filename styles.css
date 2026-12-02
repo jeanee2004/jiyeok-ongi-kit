@@ -499,7 +499,8 @@ body { background: radial-gradient(1200px 500px at 85% -10%, #e6f6c6 0, transpar
 
 /* 히어로 배경 영상: 무음·반복 자동재생, 글자가 읽히도록 밝은 막을 덮음 */
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 55%, color-mix(in srgb, var(--bg) 45%, transparent) 100%); }
+.hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 38%, color-mix(in srgb, var(--bg) 12%, transparent) 68%, transparent 100%); }
+.hero h1, .hero .lead, .hero .perk { text-shadow: 0 0 14px color-mix(in srgb, var(--bg) 70%, transparent); }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero-scrim { display: none; } }
 .hero { isolation: isolate; }
 
