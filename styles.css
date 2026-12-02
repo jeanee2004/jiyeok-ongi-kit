@@ -507,3 +507,61 @@ body { background: radial-gradient(1200px 500px at 85% -10%, #e6f6c6 0, transpar
 /* 히어로: 일러스트 없이 글만, 영상이 오른쪽까지 보이도록 */
 .hero-in { grid-template-columns: 1fr; }
 .hero-in > div:first-child { max-width: 640px; }
+
+/* 대표 캐릭터: 강아지 */
+.logo-mark { background: url("media/mascot-face.webp") center / cover no-repeat, var(--surface); }
+.logo-mark::after { display: none; }
+.mascot { display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 14px rgba(40, 70, 30, .18)); }
+.mascot-hero { position: absolute; right: 0; top: -8px; width: clamp(210px, 28vw, 340px); animation: mascot-bob 4.5s ease-in-out infinite; }
+.hero-in { position: relative; }
+.mascot-side { width: 170px; margin-top: 18px; }
+.sec .wrap.narrow, #price .wrap { position: relative; }
+.mascot-corner { position: absolute; right: 16px; top: -16px; width: clamp(96px, 14vw, 150px); }
+.mascot-cta { width: 150px; margin: -8px auto 6px; animation: mascot-bob 4.5s ease-in-out infinite; }
+@keyframes mascot-bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 860px) { .mascot-hero { display: none; } }
+@media (max-width: 560px) { .mascot-corner { width: 84px; top: -26px; } }
+@media (prefers-reduced-motion: reduce) { .mascot-hero, .mascot-cta { animation: none; } }
+.mascot-cta { filter: none; }
+
+/* 캐릭터 상자: 말풍선으로 섹션 맥락을 붙임 */
+.mascot-side, .mascot-cta { position: relative; }
+.mascot-box > .mascot { width: 100%; }
+.mascot-box .bubble { position: absolute; margin: 0; padding: 7px 12px; border-radius: 14px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35; white-space: nowrap; box-shadow: 0 4px 14px rgba(40,70,30,.16); }
+.mascot-box .bubble::after { content: ""; position: absolute; width: 10px; height: 10px; background: #fff; transform: rotate(45deg); }
+.mascot-hero .bubble { left: -8px; top: 28px; transform: translateX(-100%); }
+.mascot-hero .bubble::after { right: -4px; top: 14px; }
+.mascot-side .bubble { left: 100%; top: 40px; margin-left: 6px; }
+.mascot-side .bubble::after { left: -4px; top: 14px; }
+.mascot-cta .bubble { left: 100%; top: 30px; margin-left: 4px; }
+.mascot-cta .bubble::after { left: -4px; top: 14px; }
+.price-pose .bubble { right: 100%; top: 40px; margin-right: 4px; }
+.price-pose .bubble::after { right: -4px; top: 14px; }
+.mascot-face-box { position: absolute; right: 16px; top: -26px; width: 92px; }
+.mascot-face-box > .mascot { border-radius: 50%; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(40,70,30,.2); filter: none; transform: rotate(-7deg); }
+.faq-pose > .mascot { transform: rotate(8deg); }
+.mascot-face-box .bubble { right: 100%; top: 14px; margin-right: 8px; }
+.mascot-face-box .bubble::after { right: -4px; top: 14px; }
+.sec[data-sec="pain"] .wrap { position: relative; }
+@media (max-width: 860px) { .mascot-hero { display: none; } }
+@media (max-width: 560px) { .mascot-box .bubble { display: none; } .mascot-face-box { width: 64px; top: -22px; } }
+
+/* 포즈별 배치 */
+.mascot-pain { position: absolute; right: 16px; top: -34px; width: clamp(110px, 13vw, 150px); }
+.mascot-pain .bubble { right: 100%; top: 34px; margin-right: 6px; }
+.mascot-pain .bubble::after { right: -4px; top: 14px; }
+.how-pose .bubble { right: 100%; top: 40px; margin-right: 4px; }
+.how-pose .bubble::after { right: -4px; top: 14px; }
+.faq-pose .bubble { right: 100%; top: 60px; margin-right: 2px; }
+.faq-pose .bubble::after { right: -4px; top: 14px; }
+.fade-bottom > .mascot { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.mascot-side { width: 150px; }
+#how .wrap { position: relative; }
+.sec .wrap.narrow .mascot-corner { top: -10px; }
+@media (max-width: 560px) { .mascot-pain { width: 84px; top: -26px; } }
+/* 크기 보정: 제목·카드와 겹치지 않게 */
+.mascot-hero { width: clamp(170px, 21vw, 270px); top: 0; }
+.mascot-corner { width: clamp(84px, 10vw, 125px); }
+.mascot-pain { width: clamp(96px, 11vw, 125px); top: -44px; }
+.how-pose { top: -50px; }
+.fade-bottom > .mascot { filter: none; }
