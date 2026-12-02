@@ -348,6 +348,8 @@ $("#plannerForm").addEventListener("submit", (e) => {
 });
 
 function openPlanner(fresh = false) {
+  // 로그인하지 않은 상태에서 시작하면 지난 선택이 남아 있지 않게 처음부터 시작합니다.
+  if (!Auth.current()) fresh = true;
   if (fresh) { plan = { ...DEFAULT_PLAN }; DB.set("draft", plan); }
   step = 0; renderStep(); openOverlay("planner");
 }
