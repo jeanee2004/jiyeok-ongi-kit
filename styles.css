@@ -1,4 +1,4 @@
-/* 지역 온기 — 연두 잔디 바탕 + 풀색 + 라임 포인트, 온기는 주황(온도계)으로.
+/* ONDO(온도) — 연두 잔디 바탕 + 풀색 + 라임 포인트, 온기는 주황(온도계)으로.
    골드는 선·숫자·작은 강조에만 쓰고, 글자색으로 쓸 때는 대비가 충분한 --gold-text를 씁니다. */
 :root {
   --bg: #f6fbee; --surface: #ffffff; --surface-2: #eaf5d6;
@@ -565,3 +565,7 @@ body { background: radial-gradient(1200px 500px at 85% -10%, #e6f6c6 0, transpar
 .mascot-pain { width: clamp(96px, 11vw, 125px); top: -44px; }
 .how-pose { top: -50px; }
 .fade-bottom > .mascot { filter: none; }
+
+/* ── 로고 글자: ONDO + 작은 한글 '온도' ── */
+.logo-text { display: inline-flex; align-items: baseline; gap: 6px; letter-spacing: .04em; }
+.logo-text small { font-size: .68em; font-weight: 700; letter-spacing: 0; color: var(--muted, currentColor); opacity: .8; }

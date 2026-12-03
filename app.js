@@ -1,4 +1,4 @@
-/* 지역 온기 — 화면 동작.
+/* ONDO(온도) — 화면 동작.
    저장소: 계정·의뢰·추천 결과는 Supabase(ongi_ 테이블)에, 입력 중인 답과 소개 코드만 브라우저에 둡니다.
    추천은 규칙 기반으로 브라우저 안에서만 계산하고, 입력값을 외부 AI로 보내지 않습니다. */
 
@@ -231,7 +231,7 @@ const STEPS = [
       ${q("임직원 1인당 예산 상한", "전체 예산과 함께, 1인당 비용이 이 금액을 넘지 않는 안을 먼저 추천합니다.", radio("perHeadPreset", PER_HEAD_PRESETS), "perHeadPreset")}
       ${q("임직원 식사", "", radio("meal", [{ id: "company", label: "회사가 식대 지원", hint: `1인 약 ${won(CARE.meal)}` }, { id: "self", label: "각자 해결·식사 없는 시간대" }], { col: true }), "meal")}
       ${q("임직원 이동", "", radio("transport", [{ id: "bus", label: "단체 차량 대절", hint: `조당 약 ${man(CARE.bus)}` }, { id: "fare", label: "교통비 지원", hint: `1인 약 ${won(CARE.fare)}` }, { id: "self", label: "각자 이동·회사 차량 있음" }], { col: true }), "transport")}
-      ${q("봉사자 상해보험", "봉사 중 다치는 경우를 대비합니다.", radio("insurance", [{ id: "us", label: "지역 온기가 가입 대행", hint: `1인 1일 약 ${won(CARE.insurance)}` }, { id: "company", label: "회사 단체보험으로 처리" }], { col: true }), "insurance")}
+      ${q("봉사자 상해보험", "봉사 중 다치는 경우를 대비합니다.", radio("insurance", [{ id: "us", label: "ONDO가 가입 대행", hint: `1인 1일 약 ${won(CARE.insurance)}` }, { id: "company", label: "회사 단체보험으로 처리" }], { col: true }), "insurance")}
       ${q("봉사 대상자 간식·음료", "아동·어르신 등 함께하는 분들께 드릴 간식입니다. 기관이 원하지 않으면 빼고 진행합니다.", radio("benSnack", [{ id: "yes", label: "회사가 준비", hint: `1명 약 ${won(CARE.snack)}` }, { id: "no", label: "준비하지 않음" }], { col: true }), "benSnack")}
     </div>`,
   },
@@ -546,7 +546,7 @@ function showResult(res, { saved = false } = {}) {
   $("#shareVote")?.addEventListener("click", () => { track("code", "vote-share"); copy(`[팀 투표] 우리 회사 임직원 봉사, 어떤 프로그램이 좋을지 골라 주세요. 로그인 없이 1분이면 됩니다. ${location.origin}${location.pathname}?vote=${res.code}`, "투표 링크를 복사했습니다. 사내 메신저로 동료들에게 보내 주세요."); });
   $("#refreshVote")?.addEventListener("click", () => loadTally(res.code, $("#voteTally")));
   if (res.code) loadTally(res.code, $("#voteTally"));
-  $("#shareRef")?.addEventListener("click", () => track("code", "share") || copy(`지역 온기에서 우리 회사에 맞는 임직원 봉사를 추천받아 보세요. 이 링크로 들어오면 대행비 할인 혜택이 있습니다. ${location.origin}${location.pathname}?ref=${res.code}`, "소개 링크를 복사했습니다. 다른 회사 담당자에게 보내 주세요."));
+  $("#shareRef")?.addEventListener("click", () => track("code", "share") || copy(`ONDO(온도)에서 우리 회사에 맞는 임직원 봉사를 추천받아 보세요. 이 링크로 들어오면 대행비 할인 혜택이 있습니다. ${location.origin}${location.pathname}?ref=${res.code}`, "소개 링크를 복사했습니다. 다른 회사 담당자에게 보내 주세요."));
   $("#planner .sheet").scrollTop = 0;
 }
 

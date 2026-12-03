@@ -1,4 +1,4 @@
-/* 지역 온기 — 관리자 대시보드.
+/* ONDO(온도) — 관리자 대시보드.
    권한은 DB가 지킵니다: ongi_requests·ongi_events는 public.ongi_is_admin() 인 계정(ongi_admins에 등록된 계정)만 전체를 읽을 수 있습니다. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -285,7 +285,7 @@ function csv(kind) {
   const text = "﻿" + [head, ...rows].map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-  a.download = `지역온기_${{ requests: "의뢰", plans: "추천응답", events: "행동기록" }[kind]}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `ONDO_${{ requests: "의뢰", plans: "추천응답", events: "행동기록" }[kind]}_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
